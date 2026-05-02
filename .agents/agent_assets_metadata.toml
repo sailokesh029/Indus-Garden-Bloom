@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hpNu_Bbbuk_zyBny5e41K"
+uri = "file://artifacts/indus-garden/public/images/tulsi.png"
+type = "image"
+title = "Tulsi Holy Basil plant"
+
+[[generated]]
+id = "Kaj0m4el4JGqN4T73ddbZ"
+uri = "file://artifacts/indus-garden/public/images/jade-pothos.png"
+type = "image"
+title = "Jade Pothos plant"
+
+[[generated]]
+id = "jg41jrRG8S9175tmSYWHI"
+uri = "file://artifacts/indus-garden/public/images/peace-lily.png"
+type = "image"
+title = "Peace Lily plant"
+
+[[generated]]
+id = "J7TZDZb3Fr5k68QT0EEAj"
+uri = "file://artifacts/indus-garden/public/images/fiddle-leaf.png"
+type = "image"
+title = "Fiddle Leaf Fig"
+
+[[generated]]
+id = "AmN63wt2xTxvLKVWfzMA1"
+uri = "file://artifacts/indus-garden/public/images/tomato-seeds.png"
+type = "image"
+title = "Heirloom Tomato Seeds"
+
+[[generated]]
+id = "4qOuuQSjtGnLB6guGdk7j"
+uri = "file://artifacts/indus-garden/public/images/sunflower-seeds.png"
+type = "image"
+title = "Sunflower Seeds"
+
+[[generated]]
+id = "yNbU3lQIo8tuvGL6N4L_E"
+uri = "file://artifacts/indus-garden/public/images/honey.png"
+type = "image"
+title = "Raw Tulsi Honey"
+
+[[generated]]
+id = "zBW3cFUzg3R1n2z2PzjEK"
+uri = "file://artifacts/indus-garden/public/images/neem-powder.png"
+type = "image"
+title = "Neem Leaf Powder"
+
+[[generated]]
+id = "ES8YgWDemyMSywuJSGwhF"
+uri = "file://artifacts/indus-garden/public/images/rose-water.png"
+type = "image"
+title = "Organic Rose Water"
+
+[[generated]]
+id = "9W0cIAj2u6PJbjLgFJJed"
+uri = "file://artifacts/indus-garden/public/images/indira.png"
+type = "image"
+title = "Indira organic farm"
