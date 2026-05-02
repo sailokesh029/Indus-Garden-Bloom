@@ -1,90 +1,87 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-
     const ctx = gsap.context(() => {
-      // Parallax image
-      gsap.to(imageRef.current, {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      // Text reveal
-      const paragraphs = textRef.current?.querySelectorAll("p");
-      if (paragraphs) {
-        gsap.fromTo(
-          paragraphs,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1,
-            stagger: 0.2,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: textRef.current,
-              start: "top 80%",
-            },
-          }
-        );
-      }
+      gsap.fromTo(
+        ".about-line",
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".about-text-block", start: "top 75%" },
+        }
+      );
     }, sectionRef);
-
     return () => ctx.revert();
   }, []);
 
   return (
-    <section 
-      id="about" 
-      ref={sectionRef} 
-      className="relative py-32 px-6 bg-card text-card-foreground overflow-hidden"
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative bg-[#f5f0e8] text-[#1a2e1a] overflow-hidden"
     >
-      <div className="container mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div className="relative h-[600px] overflow-hidden rounded-sm">
-            <div 
-              ref={imageRef}
-              className="absolute inset-[-10%] w-[120%] h-[120%] bg-[url('/images/indira.png')] bg-cover bg-center"
-            />
-            <div className="absolute inset-0 bg-background/20 mix-blend-overlay" />
+      {/* Full-bleed image top half */}
+      <div className="relative w-full h-[55vw] max-h-[680px] min-h-[320px] overflow-hidden">
+        <img
+          src="/images/indira.png"
+          alt="Indira on the farm"
+          className="w-full h-full object-cover object-center scale-105"
+        />
+        {/* Warm gradient fade to cream at bottom */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#f5f0e8]" />
+        {/* Left side text over image */}
+        <div className="absolute bottom-10 left-8 md:left-16 z-10">
+          <span className="text-[#f5f0e8]/70 text-xs tracking-[0.4em] uppercase font-medium">
+            Founded by Indira
+          </span>
+        </div>
+      </div>
+
+      {/* Text block — editorial, asymmetric */}
+      <div className="about-text-block container mx-auto max-w-7xl px-8 md:px-16 pt-4 pb-28">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16">
+
+          {/* Large serif pull-quote — left */}
+          <div className="md:col-span-7 md:col-start-1">
+            <h2 className="about-line text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] tracking-tight text-[#1a2e1a]">
+              Born from a handful
+            </h2>
+            <h2 className="about-line text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] tracking-tight text-[#c4934f] mb-10">
+              of heirloom seeds.
+            </h2>
+
+            <p className="about-line text-lg md:text-xl font-light leading-relaxed text-[#1a2e1a]/70 max-w-xl">
+              Indus Garden began with a quiet promise — to grow things the way nature intended. No rush, no shortcuts, just deep respect for the earth and everything it gives.
+            </p>
           </div>
-          
-          <div ref={textRef} className="flex flex-col justify-center max-w-xl">
-            <h2 className="text-sm tracking-[0.3em] uppercase text-primary mb-6">Our Roots</h2>
-            <h3 className="text-4xl md:text-5xl font-serif leading-tight mb-8">
-              Born from ancient soil wisdom.
-            </h3>
-            
-            <div className="space-y-6 text-muted-foreground text-lg font-light leading-relaxed">
-              <p>
-                Indus Garden began with a handful of heirloom seeds and a quiet promise: to grow things the way nature intended. No rush, no shortcuts, just deep respect for the earth.
-              </p>
-              <p>
-                Founded by Indira on her ancestral family farm, every plant, seed, and jar of honey carries the warmth of hand-tilled soil and morning mist. We believe that true luxury lies in purity.
-              </p>
-              <p>
-                When you bring our garden into your home, you're not just buying a product. You're participating in a slow, living tradition.
+
+          {/* Narrow detail column — right */}
+          <div className="md:col-span-4 md:col-start-9 flex flex-col justify-end gap-10">
+            <div className="about-line border-l-2 border-[#c4934f]/40 pl-6">
+              <p className="text-base font-light leading-relaxed text-[#1a2e1a]/60">
+                Every plant, seed, and jar of honey carries the warmth of hand-tilled soil and morning mist. We believe that true luxury lies in purity.
               </p>
             </div>
-            
-            <div className="mt-12">
-              <img src="/images/tulsi.png" alt="Signature" className="h-16 w-16 object-cover rounded-full grayscale opacity-50" />
-              <p className="mt-4 font-serif italic text-xl">Indira</p>
-              <p className="text-xs tracking-widest text-primary uppercase mt-1">Founder, Indus Garden</p>
+            <div className="about-line border-l-2 border-[#c4934f]/40 pl-6">
+              <p className="text-base font-light leading-relaxed text-[#1a2e1a]/60">
+                When you bring our garden into your home, you are participating in a slow, living tradition passed down through generations.
+              </p>
+            </div>
+
+            <div className="about-line mt-4">
+              <p className="font-serif italic text-2xl text-[#1a2e1a] mb-1">Indira</p>
+              <p className="text-[10px] tracking-[0.4em] text-[#c4934f] uppercase">Founder, Indus Garden</p>
             </div>
           </div>
         </div>
